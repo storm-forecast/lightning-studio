@@ -140,7 +140,8 @@ TEMPO_CHANNEL_ID = 'UCOrGMudYslWWWmpW8pu3UDg'
 CHANNEL_URL = f'https://www.youtube.com/channel/{TEMPO_CHANNEL_ID}'
 SUBSCRIBE_URL = CHANNEL_URL + '?sub_confirmation=1'
 INSTAGRAM_URL = 'https://www.instagram.com/trovoxtempo'
-LINKS = f'▶️ YouTube: {SUBSCRIBE_URL}\n📸 Instagram: {INSTAGRAM_URL}'
+SUPPORT_URL = 'https://livepix.gg/trovoxtempo'  # LivePix: donors see the platform, not the owner's name (04/12/2026)
+LINKS = f'▶️ YouTube: {SUBSCRIBE_URL}\n📸 Instagram: {INSTAGRAM_URL}\n💚 Apoie os alertas / Apoya las alertas: {SUPPORT_URL}'
 OLD_CHANNEL_LINE = f'▶️ TROVOX TEMPO: {CHANNEL_URL}'
 
 

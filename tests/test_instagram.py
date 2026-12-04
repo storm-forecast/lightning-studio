@@ -45,3 +45,13 @@ def test_portuguese_never_reaches_instagram(tmp_path):
             pass
     reel.assert_not_called(); request.assert_not_called()
     assert not (tmp_path/'instagram.json').exists()
+
+
+def test_alert_caption_asks_for_a_gift(tmp_path):
+    import json
+    (tmp_path/'alerta.json').write_text(json.dumps({'idioma':'es-VE','nome':'Caracas','pais':'Venezuela','roteiro':'Tormenta cerca.'}))
+    (tmp_path/'short.mp4').write_bytes(b'v')
+    with patch.object(instagram,'publish_reel',return_value={'url':'u'}) as reel:
+        instagram.publish_short(tmp_path,ENV)
+    caption = reel.call_args[0][1]
+    assert 'envíanos un regalo' in caption and caption.index('regalo') < caption.index('Estimación regional')

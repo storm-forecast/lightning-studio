@@ -117,6 +117,11 @@ def portuguese(directory: Path):
     return _language(directory).lower().startswith('pt')
 
 
+# Instagram Gifts were switched on for @trovoxtempo on 04/12/2026: every alert Reel asks for one.
+GIFT_ASK = {'pt': '\n\n💚 Se a Trovox te avisou a tempo, mande um presente neste Reel. Assim seguimos avisando de graça.',
+            'es': '\n\n💚 Si esta alerta te ayudó, envíanos un regalo en este Reel. Así seguimos avisando gratis.'}
+
+
 def publish_short(directory: Path, env=os.environ):
     """Publish a rendered alert Short (short.mp4 + alerta.json) once, recording the result."""
     directory = Path(directory)
@@ -151,7 +156,7 @@ def publish_short(directory: Path, env=os.environ):
     else:
         footer = '\n\nAI-generated presenter and voice. Data: Lightning Agent.\n#weather #storm #nowcasting'
         heading = report.get('titulo_short') or f"{report['nome']}: storm alert{when} (local time)"
-    caption = heading.replace('#Shorts', '').strip() + '\n\n' + report['roteiro'] + footer
+    caption = heading.replace('#Shorts', '').strip() + '\n\n' + report['roteiro'] + GIFT_ASK.get(language[:2], '') + footer
     record = publish_reel(directory / 'short.mp4', caption, env)
     saved.write_text(json.dumps(record, ensure_ascii=False, indent=2))
     return record
